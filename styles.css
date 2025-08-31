@@ -1,0 +1,137 @@
+/* Global Theme */
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#fbc2eb,#a6c1ee);
+  color:#333;
+}
+h1,h2{margin:0;}
+button,input{
+  font-family:inherit;
+  border:none;
+  border-radius:8px;
+  padding:6px 12px;
+}
+button{
+  background:#ff8ad4;
+  color:white;
+  cursor:pointer;
+  transition:all 0.3s;
+}
+button:hover{background:#ff64c3;}
+
+/* Splash Screen */
+#splash-screen{
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background:rgba(255,255,255,0.95);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:1000;
+  animation:fadeIn 0.5s;
+}
+.splash-content{text-align:center;animation:typing 2s steps(40,end);}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes typing{from{width:0;}to{width:100%;}}
+.tooth{margin-bottom:10px;}
+
+/* Navbar */
+.navbar{
+  background:#6a82fb;
+  color:white;
+  padding:10px 20px;
+  display:flex;
+  align-items:center;
+}
+.navbar .logo{display:flex;align-items:center;gap:8px;font-size:18px;}
+
+/* Controls */
+.controls{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 20px;
+}
+.filters button{margin-right:5px;}
+.actions{display:flex;gap:10px;}
+#search{padding:6px 12px;border-radius:8px;border:1px solid #ccc;}
+
+/* Calendar */
+.calendar-card{
+  background:white;
+  margin:20px;
+  border-radius:16px;
+  padding:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+  overflow-x:auto;
+}
+table{width:100%;border-collapse:collapse;}
+th,td{padding:8px;text-align:center;}
+thead{background:#f9d8f4;}
+tbody tr:nth-child(even){background:#f3faff;}
+tbody tr.attended{background:#d9fdd3;}
+tbody tr.absent{background:#ffd9d9;}
+
+/* Summary */
+.summary-card{
+  margin:20px;
+  background:white;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+.progress{
+  width:100%;
+  background:#eee;
+  border-radius:8px;
+  overflow:hidden;
+  margin:10px 0;
+}
+.progress-bar{
+  height:12px;
+  background:#6a82fb;
+  width:0%;
+  transition:width 0.5s;
+}
+
+/* Footer */
+footer{text-align:center;padding:10px;color:white;}
+
+/* Toast */
+#toast{
+  position:fixed;
+  bottom:20px;right:20px;
+  background:#333;
+  color:white;
+  padding:10px 20px;
+  border-radius:8px;
+  opacity:0;
+  transition:opacity 0.5s;
+  z-index:999;
+}
+
+/* Modal */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;left:0;right:0;bottom:0;
+  background:rgba(0,0,0,0.4);
+  align-items:center;
+  justify-content:center;
+  z-index:1001;
+}
+.modal-content{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+}
+
+/* Print */
+@media print{
+  .controls,.summary-card,.navbar,.actions,footer,#toast,#modal{display:none!important;}
+  .calendar-card{box-shadow:none;margin:0;}
+}
